@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mendoza Beauty & Home | Premium Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/eb496ab1a0.js" crossorigin="anonymous"></script>
+    <style>
+        /* CSS - ESTILO PROFESIONAL DARK PREMIUM */
+        :root {
+           --bg: #f5f5f7; 
+    
+    /* Tarjetas: Blanco puro o un tono hueso con sutil elevación */
+    --card-bg: #ffffff; 
+    
+    /* Acento: Un tono café suave o "latte" (muy característico del estilo NUU) */
+    --accent: #d2b48c; 
+    
+    /* Texto: Un gris muy oscuro (casi negro) para legibilidad, pero suave */
+    --text: #2d2d2d; 
+    
+    /* Texto secundario: Un gris ceniza */
+    --text-dim: #8e8e93; 
+    
+    /* Cristal (Glassmorphism): Blanco translúcido con desenfoque */
+    --glass: rgba(255, 255, 255, 0.7);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg); color: var(--text); overflow-x: hidden; }
+
+        /* HEADER & NAVBAR */
+        header {
+            padding: 40px 5%;
+            text-align: center;
+            background: linear-gradient(to bottom, #000, transparent);
+        }
+
+        .logo {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 5px;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .nav-categories {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .btn-filter {
+            background: var(--glass);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.4s;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-filter.active, .btn-filter:hover {
+            background: var(--accent);
+            color: #000;
+            box-shadow: 0 0 15px var(--accent);
+        }
+
+        /* GRID DE PRODUCTOS */
+        .container { padding: 0 5% 100px; max-width: 1400px; margin: auto; }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            overflow: hidden;
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .card img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            filter: grayscale(20%);
+            transition: 0.5s;
+        }
+
+        .card:hover img { filter: grayscale(0%); }
+
+        .info { padding: 20px; }
+        .tag { color: var(--accent); font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+        .info h3 { margin: 10px 0; font-size: 1.1rem; font-weight: 600; }
+        .price { font-size: 1.4rem; font-weight: 800; margin-bottom: 20px; color: #fff; }
+
+        .btn-buy {
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-buy:hover {
+            background: var(--accent);
+            color: #000;
+        }
+
+        /* INSTAGRAM FLOAT */
+        .ig-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            color: white;
+            z-index: 999;
+            box-shadow: 0 0 20px rgba(220, 39, 67, 0.5);
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: 1fr 1fr; gap: 15px; }
+            .card img { height: 200px; }
+            .logo { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">MENDOZA COLLECTION</div>
+    <div class="nav-categories">
+        <button class="btn-filter active" onclick="filter('all')">TODO</button>
+        <button class="btn-filter" onclick="filter('hogar')">HOGAR</button>
+        <button class="btn-filter" onclick="filter('maquillaje')">MAQUILLAJE</button>
+        <button class="btn-filter" onclick="filter('skincare')">SKINCARE</button>
+    </div>
+</header>
+
+<div class="container">
+    <div class="grid" id="productGrid">
+        
+        <div class="card maquillaje">
+            <img src="https://cdn.discordapp.com/attachments/1431944349805052116/1496604704430362695/1.jfif?ex=69ea7d3f&is=69e92bbf&hm=c1994db4017693a218a871ecef9bf6259ebf54f219f91908ee9edcc333aacd70&" alt="Hogar">
+            <div class="info">
+                <span class="tag">MENDOZA COLLECTION</span>
+                <h3>Aurora Geometric Set</h3>
+                <div class="price">Consultar</div>
+                <button class="btn-buy" onclick="order('Aurora Geometric')"><i class="fab fa-instagram"></i> PEDIR</button>
+            </div>
+        </div>
+
+        <div class="card maquillaje">
+            <img src="https://cdn.discordapp.com/attachments/1431944349805052116/1496605172426870794/2.jfif?ex=69ea7dae&is=69e92c2e&hm=d54c77b3a543018ce49a685d24e65ca036acf6d38012c6348161365727bc0417&" alt="Montoc">
+            <div class="info">
+                <span class="tag">Best Seller</span>
+                <h3>Montoc Humide Serum</h3>
+                <div class="price">$18.500</div>
+                <button class="btn-buy" onclick="order('Montoc Concealer')"><i class="fab fa-instagram"></i> PEDIR</button>
+            </div>
+        </div>
+
+        <div class="card maquillaje">
+            <img src="https://cdn.discordapp.com/attachments/1431944349805052116/1496605202596233407/3.jfif?ex=69ea7db5&is=69e92c35&hm=185d707973d0be1498a09ce1746295795ded77a397573cf735f8e0dd5bf78e7e&" alt="Karite">
+            <div class="info">
+                <span class="tag">Rostro</span>
+                <h3>Karité Poreless Primer</h3>
+                <div class="price">$12.500</div>
+                <button class="btn-buy" onclick="order('Karite Primer')"><i class="fab fa-instagram"></i> PEDIR</button>
+            </div>
+        </div>
+
+        <div class="card maquillaje">
+            <img src="https://cdn.discordapp.com/attachments/1431944349805052116/1496606861477286049/4.jfif?ex=69ea7f41&is=69e92dc1&hm=ea5fe14835369904db6ee21f06ade8460f10068afbac11fc5b2f0d3ba3df8410&" alt="Engol">
+            <div class="info">
+                <span class="tag">Ojos</span>
+                <h3>Engol Wild 6D Mascara</h3>
+                <div class="price">$14.000</div>
+                <button class="btn-buy" onclick="order('Pestañina Engol')"><i class="fab fa-instagram"></i> PEDIR</button>
+            </div>
+        </div>
+
+        <div class="card skincare">
+            <img src="https://cdn.discordapp.com/attachments/1431944349805052116/1496606896755314789/5.jfif?ex=69ea7f49&is=69e92dc9&hm=d50c91302c582e621e46f3660ba5848d8447f2c09b7fd529144ef5e21cb89093&" alt="Bioaqua">
+            <div class="info">
+                <span class="tag">Ojos</span>
+                <h3>Rice Raw Eye Mask</h3>
+                <div class="price">$4.500</div>
+                <button class="btn-buy" onclick="order('Parches Arroz')"><i class="fab fa-instagram"></i> PEDIR</button>
+            </div>
+        </div>
+
+        <div class="card skincare">
+            <img src="11.jpg" alt="Bioaqua">
+            <div class="info">
+                <span class="tag">Tratamiento</span>
+                <h3>Cute Acne Patch</h3>
+                <div class="price">$8.500</div>
+                <button class="btn-buy" onclick="order('Parches Acne')"><i class="fab fa-instagram"></i> PEDIR</button>
+            </div>
+        </div>
+
+        <div class="card skincare">
+            <img src="21.jpg" alt="Bioaqua">
+            <div class="info">
+                <span class="tag">Hidratación</span>
+                <h3>Aloe Vera Sheet Mask</h3>
+                <div class="price">$2.500</div>
+                <button class="btn-buy" onclick="order('Mascarilla Aloe')"><i class="fab fa-instagram"></i> PEDIR</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<a href="https://instagram.com/TU_USUARIO_INSTAGRAM" target="_blank" rel="noopener" class="ig-float" id="igLink">
+    <i class="fab fa-instagram"></i>
+</a>
+
+<script>
+    // JAVA SCRIPT - LÓGICA DE FILTRADO Y COMPRA
+    function filter(category) {
+        const cards = document.querySelectorAll('.card');
+        const btns = document.querySelectorAll('.btn-filter');
+
+        btns.forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+
+        cards.forEach(card => {
+            if (category === 'all') {
+                card.style.display = 'block';
+            } else {
+                card.classList.contains(category) ? card.style.display = 'block' : card.style.display = 'none';
+            }
+        });
+    }
+
+    function order(product) {
+        const username = "TU_USUARIO_INSTAGRAM"; // CAMBIA POR TU USUARIO DE INSTAGRAM
+        const url = `https://ig.me/m/${username}`;
+        window.open(url, '_blank');
+    }
+</script>
+
+</body>
+</html>
